@@ -1,0 +1,35 @@
+/* 漆と金：ゲームと同じ色。外の文字や部品は読み込まない */
+:root{--urushi:#13110f;--fuda:#221d1a;--kinari:#ede3d4;--usu:#b9ad9b;--kin:#d1ab57;--shu:#b8301c;--leaf:#a99470;
+--mincho:"Hiragino Mincho ProN","Yu Mincho",YuMincho,"Noto Serif JP",serif;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--urushi);color:var(--kinari);font:1rem/1.85 -apple-system,"Hiragino Sans","Yu Gothic",sans-serif}
+.wrap{max-width:42rem;margin:0 auto;padding:0 1.25rem}
+a{color:var(--kin);text-underline-offset:.25em}
+a:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--kin);outline-offset:4px}
+h1,h2{font-family:var(--mincho);font-weight:600;text-wrap:balance}
+h2{font-size:1.55rem;line-height:1.45;margin:0 0 1rem}
+p{margin:0 0 1rem}
+section{padding:3.5rem 0 0}
+.top{padding:3.5rem 0 2.25rem}
+.top h1{font-size:clamp(2.9rem,14vw,5rem);line-height:1.12;margin:0 0 1.1rem;color:var(--kin)}
+.top p{font-size:1.1rem;max-width:30em}
+.soon{color:var(--usu);font-size:.95rem!important;margin:0}
+.byobu{background:var(--leaf);overflow:hidden}
+.byobu img{display:block;width:100%;max-width:56rem;height:auto;margin:0 auto}
+canvas{display:block;width:100%;height:15rem;background:var(--fuda);border-radius:6px}
+.slide{display:grid;grid-template-columns:auto 1fr auto;gap:.9rem;align-items:center;margin:1rem 0 0;font-size:.95rem}
+.slide input{width:100%;height:2.75rem;accent-color:var(--shu);margin:0}
+details{border-top:1px solid #3a322b}
+details:last-of-type{border-bottom:1px solid #3a322b}
+summary{cursor:pointer;padding:1rem 0;font-weight:600}
+details p{color:var(--usu)}
+.mail{font-size:1.1rem;overflow-wrap:anywhere}
+footer{margin-top:4rem;padding:1.5rem 0 3rem;color:var(--usu);font-size:.9rem}
+.back{display:inline-block;padding:1.5rem 0 0}
+.policy h1{font-size:2rem;line-height:1.4;margin:1.5rem 0 .75rem;color:var(--kin)}
+.policy h2{font-size:1.25rem;margin-bottom:.6rem}
+.policy section{padding-top:2.25rem}
+.policy li{margin-bottom:.35rem}
+.policy ul{padding-left:1.3em;margin:0 0 1rem}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ゆびさき天下</title>
+<meta name="description" content="指1本で大軍をあやつる、iPhoneの戦国合戦ゲーム。遊び方とお問い合わせ先。">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<h1>ゆびさき天下</h1>
+<p>指1本で大軍をあやつり、45人の戦国武将に挑むiPhoneのゲームです。好きな国から始めて、日本地図を自分の色に染めていきます。</p>
+<p class="soon">App Storeでの配信を準備しています。</p>
+</div></header>
+<div class="byobu"><img src="busho.png" width="900" height="246" alt="ゲームに登場する武将の絵。兜と面をつけた4人が並んでいる"></div>
+<main class="wrap">
+<section>
+<h2>軍の形を、指で変える</h2>
+<p>広げれば敵を囲み、細くすれば真ん中を突き破ります。つまみを動かすと、軍の形が変わります。</p>
+<canvas id="army" role="img" aria-label="つまみに合わせて、軍が縦に並んだり横に広がったりする図"></canvas>
+<label class="slide"><span>縦に並ぶ</span><input id="form" type="range" min="0" max="100" value="35" aria-label="軍の形。左で縦、右で横"><span>横に広がる</span></label>
+</section>
+<section id="howto">
+<h2>遊び方</h2>
+<p>ゲームでは、つまみの代わりに指で動かします。左右になぞると軍がついてきます。下へ引くと横に広がり、上へ押すと縦に並びます。</p>
+<p>道の途中で兵を増やし、敵の大軍を破ると、国を守る武将との一騎打ちです。赤く光った場所から逃げながら戦います。勝った国は、地図の上で朱色に変わります。</p>
+</section>
+<section id="support">
+<h2>困ったときは</h2>
+<details><summary>音が鳴りません</summary><p>マナーモードのときは音が鳴りません。iPhoneのマナーモードを切り、音量を上げてみてください。</p></details>
+<details><summary>最初からやり直したい</summary><p>地図の画面の右上にあるメニューから、最初からやり直せます。それまでの進み具合は消えて、元に戻せません。</p></details>
+<details><summary>負けると何か失いますか</summary><p>何も失いません。同じ国に何度でも挑めます。</p></details>
+<details><summary>機種変更しても続きから遊べますか</summary><p>進み具合はiPhoneの中だけに保存しています。ゲームには引き継ぎの機能がありません。アプリを消すと、進み具合も消えます。</p></details>
+<details><summary>広告はどんなときに出ますか</summary><p>合戦が終わって地図に戻るときに、ときどき全画面の広告が出ます。合戦の途中には出ません。</p></details>
+<details><summary>電波がなくても遊べますか</summary><p>遊べます。通信は広告の表示だけに使っています。</p></details>
+<details><summary>どのiPhoneで遊べますか</summary><p>iOS 26.0以上のiPhoneで遊べます。</p></details>
+<details><summary>北海道と沖縄はありますか</summary><p>北海道は地図に入っていません。沖縄は戦う相手ではなく、天下統一のあとに交易の相手として加わります。</p></details>
+</section>
+<section id="contact">
+<h2>お問い合わせ</h2>
+<p>不具合やご感想は、メールでお送りください。お使いのiPhoneの機種とiOSのバージョン、起きたことを書いていただけると、早く調べられます。</p>
+<p class="mail"><a href="mailto:realitybitehand@gmail.com?subject=%E3%82%86%E3%81%B3%E3%81%95%E3%81%8D%E5%A4%A9%E4%B8%8B">realitybitehand@gmail.com</a></p>
+</section>
+</main>
+<footer><div class="wrap"><a href="privacy.html">プライバシーポリシー</a><p>登場する武将は実在の人物をもとにしていますが、姿やせりふ、合戦の内容は創作です。</p></div></footer>
+<script>
+(() => {
+  const c = document.getElementById('army'), s = document.getElementById('form'), x = c.getContext('2d');
+  const n = 240; let now = s.value / 100, busy = false;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  function draw() {
+    const w = c.clientWidth, h = c.clientHeight, d = devicePixelRatio || 1;
+    c.width = w * d; c.height = h * d; x.setTransform(d, 0, 0, d, 0, 0);
+    const gap = 9, max = Math.floor((w - 32) / gap), rowsMax = Math.floor((h - 24) / gap);
+    const min = Math.ceil(n / rowsMax), cols = min + (Math.max(min, Math.min(max, 60)) - min) * now;
+    const k = Math.max(1, Math.round(cols)), rows = Math.ceil(n / k);
+    x.fillStyle = '#d9472f';
+    for (let i = 0; i < n; i++) {
+      const r = Math.floor(i / k), inRow = r === rows - 1 ? n - r * k : k;
+      x.beginPath();
+      x.arc(w / 2 + (i % k - (inRow - 1) / 2) * gap, h / 2 + (r - (rows - 1) / 2) * gap, 3.6, 0, 7);
+      x.fill();
+    }
+  }
+  function step() {
+    const goal = s.value / 100;
+    now = calm.matches || Math.abs(goal - now) < .004 ? goal : now + (goal - now) * .22;
+    draw();
+    if (now !== goal) requestAnimationFrame(step); else busy = false;
+  }
+  s.addEventListener('input', () => { if (!busy) { busy = true; requestAnimationFrame(step); } });
+  addEventListener('resize', draw); draw();
+})();
+</script>
+</body>
+</html>
