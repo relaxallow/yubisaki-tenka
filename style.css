@@ -27,6 +27,7 @@ details p{color:var(--usu)}
 .mail{font-size:1.1rem;overflow-wrap:anywhere}
 footer{margin-top:4rem;padding:1.5rem 0 3rem;color:var(--usu);font-size:.9rem}
 .back{display:inline-block;padding:1.5rem 0 0}
+article{border-top:1px solid #3a322b;margin-top:3.5rem;padding-top:1.5rem}
 .policy h1{font-size:2rem;line-height:1.4;margin:1.5rem 0 .75rem;color:var(--kin)}
 .policy h2{font-size:1.25rem;margin-bottom:.6rem}
 .policy section{padding-top:2.25rem}
